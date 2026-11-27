@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark green + cream + beige theme */
+    --background: 42 38% 96%; /* warm cream */
+    --foreground: 150 18% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 18% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 18% 12%;
+    --primary: 152 32% 20%; /* deep forest green */
+    --primary-foreground: 42 38% 96%;
+    --secondary: 40 30% 90%; /* soft beige */
+    --secondary-foreground: 150 18% 12%;
+    --muted: 40 24% 92%;
+    --muted-foreground: 150 10% 40%;
+    --accent: 152 30% 28%; /* mid green */
+    --accent-foreground: 42 38% 96%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 26% 86%;
+    --input: 40 26% 86%;
+    --ring: 152 32% 28%;
+    --chart-1: 152 32% 28%;
+    --chart-2: 42 44% 55%;
+    --chart-3: 28 38% 48%;
+    --chart-4: 86 24% 45%;
+    --chart-5: 12 40% 52%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    /* Dark aesthetic — deep charcoal-green nights */
+    --background: 160 18% 7%;
+    --foreground: 42 30% 92%;
+    --card: 160 16% 10%;
+    --card-foreground: 42 30% 92%;
+    --popover: 160 16% 10%;
+    --popover-foreground: 42 30% 92%;
+    --primary: 152 28% 62%; /* luminous sage */
+    --primary-foreground: 160 30% 8%;
+    --secondary: 160 12% 16%;
+    --secondary-foreground: 42 30% 92%;
+    --muted: 160 12% 15%;
+    --muted-foreground: 42 14% 62%;
+    --accent: 152 34% 52%; /* bright green accent */
+    --accent-foreground: 160 30% 8%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 12% 20%;
+    --input: 160 12% 20%;
+    --ring: 152 34% 52%;
+    --chart-1: 152 34% 52%;
+    --chart-2: 42 44% 60%;
+    --chart-3: 28 40% 56%;
+    --chart-4: 86 30% 55%;
+    --chart-5: 12 44% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
